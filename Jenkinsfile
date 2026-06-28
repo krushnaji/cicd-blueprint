@@ -43,6 +43,15 @@ pipeline {
                 '''
             }
         }
+       stage('Deploy') {
+           when {
+           branch 'main'
+           }
+
+    steps {
+        sh '/workspace/scripts/deploy-spring.sh'
+    }
+}
     }
 
     post {
